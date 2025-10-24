@@ -13,7 +13,7 @@ class NewsController extends Controller
      */
     public function index()
     {
-        return News::all();
+        return response()->json(News::all(), 200);
     }
 
     /**
