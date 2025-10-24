@@ -4,10 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class staff_positions extends Model
+class StaffPosition extends Model
 {
+    protected $table = 'staff_positions';
 
     protected $fillable = [
         'name',
     ];
+
+    public function staff()
+    {
+        return $this->hasMany(Staff::class);
+    }
 }
