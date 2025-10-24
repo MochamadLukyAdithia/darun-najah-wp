@@ -21,4 +21,9 @@ class Staff extends Model
     {
         return $this->belongsTo(StaffPosition::class);
     }
+
+    public function user()
+    {
+        return $this->hasOne(User::class);
+    }
 }
