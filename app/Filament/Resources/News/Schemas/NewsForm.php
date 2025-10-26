@@ -20,9 +20,6 @@ class NewsForm
                     ->columnSpanFull(),
                 FileUpload::make('image')
                     ->image(),
-                TextInput::make('user_id')
-                    ->required()
-                    ->numeric(),
             ]);
     }
 }
