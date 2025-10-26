@@ -23,8 +23,7 @@ use App\Models\StaffPosition;
                     ->directory('staffs') // folder di storage/app/public/staffs
                     ->disk('public') // gunakan disk 'public'
                     ->visibility('public') // pastikan bisa diakses lewat URL
-                    ->maxSize(2048) // maksimal 2 MB
-                    ->required(),
+                    ->maxSize(2048), // maksimal 2 MB
 
                     Select::make('position_id')
                         ->label('Jabatan')
