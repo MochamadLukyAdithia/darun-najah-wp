@@ -15,12 +15,14 @@ class NewsTable
     {
         return $table
             ->columns([
+                ImageColumn::make('image')
+                    ->getStateUsing(fn ($record) => $record->image ? asset('storage/' . $record->image) : null)
+                    ->square()
+                    ->size(200),
                 TextColumn::make('title')
                     ->searchable(),
-                ImageColumn::make('image'),
-                TextColumn::make('user_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('content')
+                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

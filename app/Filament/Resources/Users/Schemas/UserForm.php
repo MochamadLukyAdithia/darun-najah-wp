@@ -18,11 +18,6 @@ class UserForm
                     ->label('Email address')
                     ->email()
                     ->required(),
-                Select::make('staff_id')
-                    ->label('Staff')
-                    ->options(Staff::pluck('fullname', 'id'))
-                    ->searchable()
-                    ->required(),
             ]);
     }
 }

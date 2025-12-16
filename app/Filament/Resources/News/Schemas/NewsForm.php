@@ -17,9 +17,13 @@ class NewsForm
                     ->required(),
                 Textarea::make('content')
                     ->required()
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->rows(10),
                 FileUpload::make('image')
-                    ->image(),
+                    ->image()
+                    ->disk('public')
+                    ->directory('news')
+                    ->required(),
             ]);
     }
 }

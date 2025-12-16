@@ -9,3 +9,16 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.pagination-green nav a {
+    @apply text-green-600 border-green-300;
+}
+
+.pagination-green nav a:hover {
+    @apply bg-green-50 text-green-700;
+}
+
+.pagination-green nav span[aria-current="page"] span {
+    @apply bg-green-600 text-white border-green-600;
+}
+

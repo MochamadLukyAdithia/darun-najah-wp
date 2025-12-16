@@ -10,16 +10,11 @@ class News extends Model
     use HasFactory;
 
     protected $table = "news";
+    protected $primaryKey = "id_news";
 
     protected $fillable = [
         "title",
         "content",
         "image",
-        "user_id",
     ];
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 }
