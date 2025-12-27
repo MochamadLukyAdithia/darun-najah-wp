@@ -7,6 +7,8 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 
 class ArticlesTable
@@ -15,6 +17,11 @@ class ArticlesTable
     {
         return $table
             ->columns([
+                ImageColumn::make('gambar')
+                    ->label('Gambar')
+                    ->getStateUsing(fn ($record) => $record->gambar ? asset('storage/' . $record->gambar) : null)
+                    ->size(200)
+                    ->square(),
                 TextColumn::make('title')
                     ->searchable(),
                 TextColumn::make('writer')
@@ -24,8 +31,9 @@ class ArticlesTable
                 TextColumn::make('published_date')
                     ->date()
                     ->sortable(),
-                TextColumn::make('article')
-                    ->searchable(),
+                 ViewColumn::make('article')
+    ->label('Preview')
+    ->view('filament.preview-dokumen'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

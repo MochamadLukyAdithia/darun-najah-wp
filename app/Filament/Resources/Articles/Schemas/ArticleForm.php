@@ -17,17 +17,25 @@ class ArticleForm
                     ->required(),
                 TextInput::make('writer')
                     ->required(),
-                TextInput::make('publisher')
+                    TextInput::make('publisher')
                     ->required(),
-                DatePicker::make('published_date')
+                    DatePicker::make('published_date')
                     ->required(),
+                    FileUpload::make('gambar')
+                      ->label('Gambar')
+                      ->image()
+                      ->directory('articles') 
+                      ->disk('public') 
+                      ->visibility('public') 
+                      ->maxSize(5120) 
+                      ->required(),
                 FileUpload::make('article')
                     ->label('Article')
-                    ->acceptedFileTypes(['application/pdf'])// hanya izinkan file pdf
-                    ->directory('articles') // folder di storage/app/public/articles
-                    ->disk('public') // gunakan disk 'public'
-                    ->visibility('public') // pastikan bisa diakses lewat URL
-                    ->maxSize(35840) // maksimal 35 MB
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->directory('articles') 
+                    ->disk('public') 
+                    ->visibility('public') 
+                    ->maxSize(35840) 
                     ->required(),
             ]);
     }

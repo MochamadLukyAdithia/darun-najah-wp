@@ -18,7 +18,7 @@ class SejarahResource extends Resource
 {
     protected static ?string $model = Sejarah::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Clock;
 
     protected static ?string $recordTitleAttribute = 'Sejarah';
 

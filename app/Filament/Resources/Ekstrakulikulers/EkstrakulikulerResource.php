@@ -18,7 +18,7 @@ class EkstrakulikulerResource extends Resource
 {
     protected static ?string $model = Ekstrakulikuler::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Users;
 
     protected static ?string $recordTitleAttribute = 'Ekstrakulikuler';
 

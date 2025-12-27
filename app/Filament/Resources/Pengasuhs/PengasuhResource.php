@@ -18,7 +18,7 @@ class PengasuhResource extends Resource
 {
     protected static ?string $model = Pengasuh::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::UserCircle;
 
     protected static ?string $recordTitleAttribute = 'Pengasuh';
 

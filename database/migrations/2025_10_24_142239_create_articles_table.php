@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id("id_article");
             $table->string('title');
             $table->string('writer');
+            $table->text('gambar')->nullable();
             $table->string('publisher');
             $table->date('published_date');
-            $table->string('article');
-
+            $table->text('article');
             $table->timestamps();
-        });
+        }); 
     }
 
     /**

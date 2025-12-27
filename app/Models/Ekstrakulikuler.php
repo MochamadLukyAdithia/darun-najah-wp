@@ -10,7 +10,7 @@ class Ekstrakulikuler extends Model
     /** @use HasFactory<\Database\Factories\EkstrakulikulerFactory> */
     use HasFactory;
     protected $table = "ekstrakulikulers";
-    protected $primaryKey = "id_ekstrakulikuler";
+    protected $primaryKey = "id_ekstrakurikuler";
     protected $fillable = [
         "nama_ekskul",
         "gambar",

@@ -17,7 +17,14 @@ class UnitusahaForm
                     ->default(null)
                     ->columnSpanFull(),
                 FileUpload::make('gambar')
-                    ->image(),
+                    ->image()
+                    ->disk('public')
+                    ->directory('unitusaha')
+                    ->visibility('public')
+                    ->imageEditor()
+                    ->default(null)
+                    ->columnSpanFull()
+                    ,
                 Textarea::make('deskripsi')
                     ->default(null)
                     ->columnSpanFull(),

@@ -1,56 +1,53 @@
 @extends('layouts.app')
-@section('title', 'Artikel PP Darun Najah Al-’Irfany Jember')
+@section('title', 'Artikel PP Darun Najah Al-Irfany Jember')
 @section('content')
-<section class="bg-white">
 
-    <!-- HERO -->
-    {{-- <div class="max-w-6xl mx-auto px-4">
-        <div class="relative rounded-2xl overflow-hidden">
-            <img 
-                src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1920"
-                alt="Artikel"
-                class="w-full h-56 object-cover"
-            />
-            <div class="absolute inset-0 bg-green-700/80 flex items-center justify-center">
-                <h1 class="text-white text-center text-xl md:text-2xl font-bold px-6">
-                    ARTIKEL YANG DITERBITKAN OLEH PP<br/>
-                    DARUN NAJAH AL-IRFANY JEMBER
-                </h1>
-            </div>
-        </div>
-    </div> --}}
-    <section class="relative bg-gradient-to-r from-green-600 to-green-500 pb-40 px-4 pt-72">
-    <div class="absolute inset-0 opacity-20">
-        <!-- Background pattern/image placeholder -->
-
-    </div>
-    <div class="max-w-6xl mx-auto text-center relative z-10">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-800"> ARTIKEL YANG DITERBITKAN OLEH PP<br/>
-                    DARUN NAJAH AL-IRFANY JEMBER</h1>
-        {{-- <p class="text-xl text-white">Mengenal lebih dekat sejarah, visi misi, dan struktur organisasi madrasah</p> --}}
-    </div>
-</section>
-
+<section class="">
+<x-hero>
+    ARTIKEL YANG DITERBITKAN OLEH PP<br/>
+    DARUN NAJAH AL-IRFANY JEMBER
+</x-hero>
+            
     <!-- FILTER -->
     <div class="max-w-6xl mx-auto px-4 mt-10">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
             <!-- Tahun -->
-            <button class="flex items-center gap-2 border border-green-600 text-green-700 px-4 py-2 rounded-lg w-fit">
+            <div class="flex items-center gap-2 border border-green-600 text-green-700 px-4 py-2 rounded-lg w-fit">
                 <span class="material-symbols-outlined text-base">calendar_month</span>
-                Tahun 2025
-            </button>
+                <input 
+                    type="number" 
+                    id="tahunFilter"
+                    value="{{ request('tahun', date('Y')) }}"
+                    min="2000"
+                    max="{{ date('Y') }}"
+                    class="w-20 border-none focus:outline-none focus:ring-0 bg-transparent font-medium"
+                    placeholder="Tahun"
+                />
+            </div>
 
             <!-- Search -->
-            <div class="relative w-full md:w-80">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-green-600">
-                    search
-                </span>
-                <input
-                    type="text"
-                    placeholder="Cari Artikel Disini"
-                    class="w-full pl-10 pr-4 py-2 border border-green-600 rounded-lg focus:outline-none"
-                />
+            <div class="flex gap-2 w-full md:w-auto">
+                <div class="relative w-full md:w-80">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-green-600">
+                        search
+                    </span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        value="{{ request('search') }}"
+                        placeholder="Cari Artikel Disini"
+                        class="w-full pl-10 pr-4 py-2 border border-green-600 rounded-lg focus:outline-none"
+                    />
+                </div>
+
+                <!-- Reset Button -->
+                <button 
+                    id="resetBtn"
+                    class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition font-medium hidden"
+                >
+                    Reset
+                </button>
             </div>
 
         </div>
@@ -58,90 +55,180 @@
 
     <!-- LIST ARTIKEL -->
     <div class="max-w-6xl mx-auto px-4 mt-10">
-        <h2 class="text-xl font-bold mb-6">Terakhir di Posting</h2>
+        <h2 class="text-xl font-bold mb-6" id="sectionTitle">Terakhir di Posting</h2>
 
-        <div class="space-y-8">
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="hidden text-center py-12">
+            <svg class="animate-spin h-10 w-10 text-green-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="text-gray-500 mt-4">Memuat artikel...</p>
+        </div>
 
-            <!-- ITEM -->
-            <div class="flex gap-4">
-                <img 
-                    src="https://via.placeholder.com/80"
-                    alt="Author"
-                    class="w-20 h-20 rounded-full object-cover"
-                />
-                <div>
-                    <p class="text-sm text-gray-500 mb-1">Terbit : 28 April 2025</p>
-                    <a href="{{ route('detail-artikel') }}">
-                    <h3 class="font-semibold hover:text-green-700 cursor-pointer underline">
-                        Aplikasi Spotify sebagai Sarana Dakwah Streaming dalam Nilai-Nilai HAM
-                        Islam dan Demokrasi Dikalangan Milenial
-                    </h3>
-                    </a>
-                    <p class="text-sm text-gray-600 mt-1">
-                        Penerbit : CENDEKIA Jurnal Penelitian dan Pengkajian Ilmiah
-                        (Jilid 2 Terbitan 4 (622-629))
-                    </p>
-                    <p class="text-sm text-gray-600">
-                        Oleh Muhammad Erfan Muktasim Billah, Suwardi Suwardi, Mahfudz Sidiq
-                    </p>
+        <!-- Artikel Container -->
+        <div id="artikelContainer">
+            @if($artikel->count() > 0)
+            <div class="space-y-8">
+                @foreach($artikel as $item)
+                <!-- ITEM -->
+                <div class="flex gap-4">
+                    <img 
+                        src="{{ asset('storage/' . $item->gambar) }}"
+                        alt="Author"
+                        class="w-20 h-20 rounded-full object-cover"
+                    />
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">Terbit : {{ $item->published_date->translatedFormat('d F Y') }}</p>
+                        <a href="{{ route('detail-artikel', ['id' => $item->id_article]) }}">
+                            <h3 class="font-semibold hover:text-green-700 cursor-pointer underline">
+                                {{ $item->title }}
+                            </h3>
+                        </a>
+                        <p class="text-sm text-gray-600 mt-1">
+                            Penerbit : {{ $item->publisher }}
+                        </p>
+                        <p class="text-sm text-gray-600">
+                            Oleh {{ $item->writer }}
+                        </p>
+                    </div>
                 </div>
+                @endforeach
             </div>
-
-            <!-- ITEM -->
-            <div class="flex gap-4">
-                <img 
-                    src="https://via.placeholder.com/80"
-                    alt="Author"
-                    class="w-20 h-20 rounded-full object-cover"
-                />
-                <div>
-                    <p class="text-sm text-gray-500 mb-1">Terbit : 28 April 2025</p>
-                    <h3 class="font-semibold hover:text-green-700 cursor-pointer">
-                        Merdeka Belajar Dalam Perspektif Islam
-                    </h3>
-                    <p class="text-sm text-gray-600 mt-1">
-                        Penerbit : Institut Agama Islam Al Qolam Malang
-                    </p>
-                    <p class="text-sm text-gray-600">
-                        Oleh Muhammad Erfan Muktasim Billah
-                    </p>
-                </div>
+            @else
+            <div class="text-center py-12">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="text-gray-500 text-lg">Tidak ada artikel yang ditemukan</p>
             </div>
+            @endif
+        </div>
 
-            <!-- ITEM -->
-            <div class="flex gap-4">
-                <img 
-                    src="https://via.placeholder.com/80"
-                    alt="Author"
-                    class="w-20 h-20 rounded-full object-cover"
-                />
-                <div>
-                    <p class="text-sm text-gray-500 mb-1">Terbit : 28 April 2025</p>
-                    <h3 class="font-semibold hover:text-green-700 cursor-pointer">
-                        Konsep New Normal dalam Perspektif Hukum Islam
-                    </h3>
-                    <p class="text-sm text-gray-600 mt-1">
-                        Penerbit : Nizham Journal of Islamic Studies
-                    </p>
-                    <p class="text-sm text-gray-600">
-                        Oleh Muhammad Erfan Muktasim Billah
-                    </p>
-                </div>
-            </div>
-
+        <!-- Pagination -->
+        <div class="mt-12 pagination-green" id="paginationContainer">
+            {{ $artikel->appends(request()->query())->onEachSide(1)->links() }}
         </div>
     </div>
 
-    <!-- PAGINATION -->
-    <div class="flex justify-center items-center gap-3 mt-12 mb-16">
-        <button class="px-3 py-1 text-gray-500">&lt;</button>
-        <button class="px-3 py-1 text-green-700 font-semibold border-b-2 border-green-700">1</button>
-        <button class="px-3 py-1">2</button>
-        <button class="px-3 py-1">3</button>
-        <button class="px-3 py-1">4</button>
-        <span class="px-3 py-1">5...</span>
-        <button class="px-3 py-1 text-gray-500">&gt;</button>
-    </div>
-
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tahunFilter = document.getElementById('tahunFilter');
+    const searchInput = document.getElementById('searchInput');
+    const resetBtn = document.getElementById('resetBtn');
+    const artikelContainer = document.getElementById('artikelContainer');
+    const paginationContainer = document.getElementById('paginationContainer');
+    const sectionTitle = document.getElementById('sectionTitle');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    
+    let searchTimeout;
+
+    // Function to fetch artikel
+    function fetchArtikel(page = 1) {
+        const tahun = tahunFilter.value;
+        const search = searchInput.value;
+        
+        // Show loading
+        loadingIndicator.classList.remove('hidden');
+        artikelContainer.classList.add('opacity-50');
+        
+        // Build URL with parameters
+        const params = new URLSearchParams();
+        if (tahun) params.append('tahun', tahun);
+        if (search) params.append('search', search);
+        if (page > 1) params.append('page', page);
+        
+        const url = `{{ route('artikel') }}?${params.toString()}`;
+        
+        // Update browser URL without refresh
+        window.history.pushState({}, '', url);
+        
+        // Fetch data
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Update title
+            updateTitle(search, tahun);
+            
+            // Update content
+            artikelContainer.innerHTML = data.html;
+            paginationContainer.innerHTML = data.pagination;
+            
+            // Hide loading
+            loadingIndicator.classList.add('hidden');
+            artikelContainer.classList.remove('opacity-50');
+            
+            // Show/hide reset button
+            if (tahun != '{{ date('Y') }}' || search) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+            
+            // Attach pagination click handlers
+            attachPaginationHandlers();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            loadingIndicator.classList.add('hidden');
+            artikelContainer.classList.remove('opacity-50');
+        });
+    }
+    
+    // Update section title
+    function updateTitle(search, tahun) {
+        if (search) {
+            sectionTitle.textContent = `Hasil Pencarian "${search}"`;
+        } else if (tahun && tahun != '{{ date('Y') }}') {
+            sectionTitle.textContent = `Artikel Tahun ${tahun}`;
+        } else {
+            sectionTitle.textContent = 'Terakhir di Posting';
+        }
+    }
+    
+    // Attach pagination handlers
+    function attachPaginationHandlers() {
+        const paginationLinks = paginationContainer.querySelectorAll('a');
+        paginationLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const url = new URL(this.href);
+                const page = url.searchParams.get('page') || 1;
+                fetchArtikel(page);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    }
+    
+    // Tahun filter change event
+    tahunFilter.addEventListener('change', function() {
+        fetchArtikel();
+    });
+    
+    // Search input with debounce
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            fetchArtikel();
+        }, 500); // Wait 500ms after user stops typing
+    });
+    
+    // Reset button
+    resetBtn.addEventListener('click', function() {
+        tahunFilter.value = '{{ date('Y') }}';
+        searchInput.value = '';
+        fetchArtikel();
+    });
+    
+    // Initial pagination handlers
+    attachPaginationHandlers();
+});
+</script>
+
 @endsection

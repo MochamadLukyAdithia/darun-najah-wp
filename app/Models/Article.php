@@ -14,8 +14,12 @@ class Article extends Model
     protected $fillable = [
         "title",
         "writer",
+        "gambar",
         "publisher",
         "published_date",
         "article",
+    ];
+    protected $casts = [
+        'published_date' => 'date',
     ];
 }

@@ -6,7 +6,7 @@
 <script src="{{ asset('assets/js/popup.js') }}"></script>
 {{-- @dd($dokumen->file_path); --}}
 <!-- Hero Section -->
-<section class="relative bg-green-100 py-10 px-4 pt-60">
+<section class="relative bg-green-100 py-10 pb-20 pt-60">
     <div class="max-w-6xl mx-auto text-center justify-center items-center">
         <!-- Logo -->
            <div class="flex gap-3 items-center justify-center">
@@ -17,7 +17,7 @@
           height="80"
           class="flex-shrink-0"
         />
-        <div class="flex flex-col min-w-0">
+        <div class="flex flex-col min-w-0 mb-6">
           <p class="font-island text-sm sm:text-base">Pondok Pesantren</p>
           <h1 class="font-black text-sm md:text-xl text-[#1FE926] leading-tight">
             DARUN NAJAH AL-'IRFANY

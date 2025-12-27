@@ -18,7 +18,7 @@ class StatistikResource extends Resource
 {
     protected static ?string $model = Statistik::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::ChartBar;
 
     protected static ?string $recordTitleAttribute = 'Statistik';
 

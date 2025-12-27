@@ -8,6 +8,8 @@ use App\Models\Banner;
 use App\Models\Pengasuh;
 use App\Models\Lembaga;
 use App\Models\News;
+use App\Models\Ekstrakulikuler;
+use App\Models\Unitusaha;
 
 class HomeController extends Controller
 {
@@ -20,7 +22,9 @@ class HomeController extends Controller
         $banner = Banner::first();
         $pengasuh = Pengasuh::all();
         $lembaga = Lembaga::all();
-        $news = News::latest()->take(4)->get();
-        return view('welcome', compact('statistik', 'banner', 'pengasuh', 'lembaga', 'news'));
+        $ekstrakulikuler = Ekstrakulikuler::all();
+        $unitusaha = Unitusaha::all();
+        $berita = News::latest()->take(4)->get();
+        return view('welcome', compact('statistik', 'banner', 'pengasuh', 'lembaga', 'ekstrakulikuler', 'unitusaha', 'berita'));
     }
 }

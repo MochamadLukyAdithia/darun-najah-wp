@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-{{-- @dd($banner->gambar) --}}
+{{-- @dd($unitusaha) --}}
     <div class="absolute flex justify-center w-full ml-20 -top-10 -z-10">
         <div class="bg-[#BAF5BC] w-80 h-80 rounded-full"></div>
     </div>
@@ -127,14 +127,17 @@
                     class="bg-[#08CB0033]/70 w-40 h-40 rounded-2xl -ml-4 -bottom-4 -right-4 -z-10 -mt-4 absolute"
                 ></div>
 
-                <iframe
-                    class="rounded-xl shadow-lg w-full md:h-[400px] aspect-video sm:h-[200px]"
-                    src="https://www.youtube.com/embed/z8WN3OE1aPc"
-                    title="YouTube video player - Pondok Darun Najah"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                ></iframe>
+                <div class="w-full max-w-5xl mx-auto">
+            <iframe
+                class="w-full aspect-video rounded-xl shadow-lg"
+                src="https://www.youtube.com/embed/z8WN3OE1aPc"
+                title="YouTube video player - Pondok Darun Najah"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+            ></iframe>
+</div>
+
             </div>
         </div>
     </section>
@@ -182,153 +185,222 @@
             >
                 &times;
             </button>
-            <img src="{{ asset('assets/images/PSB.jpg') }}" alt="Poster PSB" class="rounded-lg w-full h-auto object-contain" />
+            <img src="{{ asset('/assets/images/01KCFRT8PG38F3R3ANPV8GS198.png')}}" alt="Poster PSB" class="rounded-lg w-full h-auto object-contain" />
         </div>
     </div>
-<section id="pengasuh" class="mt-20 container mx-auto px-10">
-    <h2 class="text-center text-2xl font-bold mb-4">Dewan Pengasuh</h2>
-    <p class="text-center text-gray-500 mb-8">
-        Jajaran Dewan Pengasuh Pondok
-    </p>
-    <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
 
-            @foreach ($pengasuh as $p)
-                <div class="swiper-slide flex flex-col gap-2 items-center text-center">
-                    <img
-                        src="{{ asset('storage/' . $p['gambar']) }}"
-                        class="rounded-md w-52 h-72 object-cover shadow-lg"
-                        alt="Foto {{ $p['nama_lengkap'] }}"
-                    />
-                    <p class="mt-2"><b>{{ $p['nama_lengkap'] }}</b></p>
-                    <p class="text-sm text-gray-600">{{ $p['jabatan'] }}</p>
-                </div>
-            @endforeach
 
+<!-- Dewan Pengasuh Section -->
+<section class="py-16 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Dewan Pengasuh</h2>
+            <p class="text-gray-600">Jajaran Dewan Pengasuh Pondok</p>
         </div>
 
-        <div class="swiper-pagination"></div>
+        <!-- Swiper -->
+        <div class="swiper mySwiper cursor-grab">
+            <div class="swiper-wrapper">
+
+                @foreach($pengasuh as $p)
+                    <div class="swiper-slide">
+                        <div class="bg-white rounded-xl shadow-md p-4 text-center hover:shadow-lg transition">
+
+                            <!-- Image -->
+                            <div class="w-full aspect-[3/4] overflow-hidden rounded-lg mb-4">
+                                <img 
+                                    src="{{ asset('storage/' . $p->gambar) }}" 
+                                    alt="{{ $p->nama_lengkap }}"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+
+                            <h3 class="font-semibold text-gray-800 text-sm md:text-base">
+                                {{ $p->nama_lengkap }}
+                            </h3>
+                            <p class="text-xs md:text-sm text-gray-500 mt-1">
+                                {{ $p->jabatan }}
+                            </p>
+                        </div>
+                    </div>
+                @endforeach
+
+            </div>
+
+            <!-- Pagination (optional tapi bagus) -->
+            <div class="swiper-pagination mt-6"></div>
+        </div>
+
     </div>
 </section>
-    <section id="berita" class="bg-[#32E25D1F] w-full h-fit pb-10 mt-14">
-        <div class="flex flex-col gap-2 items-center justify-center pt-10 container mx-auto px-10">
-            <h2 class="text-[#2F327D] text-2xl font-bold">
-                Berita Terbaru Pesantren
-            </h2>
-            <p class="text-[#696984] text-center mb-8">
-                Temukan informasi terbaru seputar kegiatan, prestasi, dan aktivitas di
-                MA Darun Najah.
-            </p>
-        </div>
-        <div class="mt-10 container mx-auto px-10">
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="flex flex-col gap-4">
-                    <img
-                        src="{{ asset('assets/images/quran.jpg') }}"
-                        class="w-full h-60 object-cover object-top rounded-xl shadow-lg"
-                        alt="Santri Khataman Al-Qur’an"
-                    />
-                    <p
-                        class="bg-[#F4C467] px-4 py-2 rounded-full text-[#252641] w-fit font-bold text-xs"
-                    >
-                        NEWS
-                    </p>
-                    <h3 class="text-2xl text-[#252641] font-semibold">
-                        Santri MA Darun Najah Gelar Khataman Al-Qur’an Menjelang Tahun
-                        Ajaran Baru
-                    </h3>
-                    <p class="text-[#696984]">
-                        Keluarga besar MA Darun Najah melaksanakan khataman Al-Qur’an
-                        bersama sebagai penutup kegiatan semester.
-                    </p>
-                    <a href="#" class="text-[#696984] hover:text-[#25A244] transition-colors"><u>Baca Selengkapnya</u></a>
-                </div>
-                
-                <div class="flex flex-col justify-between gap-8">
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 border-b pb-4">
-                        <div class="relative flex-shrink-0">
-                            <img
-                                src="{{ asset('assets/images/hari-santr.png') }}"
-                                alt="Peringatan Hari Santri"
-                                class="w-full sm:w-52 h-32 rounded-xl object-cover shadow-md"
-                            />
-                            <p
-                                class="absolute top-2 right-2 bg-[#F4C467] px-3 py-1 rounded-full text-[#252641] w-fit font-bold text-xs"
-                            >
-                                PERS RELEASE
-                            </p>
-                        </div>
-                        <div class="flex flex-col gap-2 sm:w-96">
-                            <p class="font-medium text-[#252641]">
-                                Peringatan Hari Santri Nasional di MA Darun Najah Berlangsung
-                                Meriah
-                            </p>
-                            <p class="text-[#696984] text-sm">
-                                Dalam rangka Hari Santri Nasional, MA Darun Najah menggelar
-                                upacara, lomba keagamaan, serta pentas seni Islami.
-                            </p>
-                            <a href="#" class="text-[#696984] text-xs hover:text-[#25A244] transition-colors"><u>Baca Selengkapnya</u></a>
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 border-b pb-4">
-                        <div class="relative flex-shrink-0">
-                            <img
-                                src="{{ asset('assets/images/speech.jpg') }}"
-                                alt="Santri Lomba Pidato"
-                                class="w-full sm:w-52 h-32 rounded-xl object-cover shadow-md"
-                            />
-                            <p
-                                class="absolute top-2 right-2 bg-[#F4C467] px-3 py-1 rounded-full text-[#252641] w-fit font-bold text-xs"
-                            >
-                                PERS RELEASE
-                            </p>
-                        </div>
-                        <div class="flex flex-col gap-2 sm:w-96">
-                            <p class="font-medium text-[#252641]">
-                                Santri Darun Najah Raih Juara Lomba Pidato Bahasa Arab Tingkat
-                                Kabupaten
-                            </p>
-                            <p class="text-[#696984] text-sm">
-                                Salah satu santri MA Darun Najah berhasil meraih juara 1 lomba
-                                pidato Bahasa Arab tingkat Kabupaten Jember.
-                            </p>
-                            <a href="#" class="text-[#696984] text-xs hover:text-[#25A244] transition-colors"><u>Baca Selengkapnya</u></a>
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <div class="relative flex-shrink-0">
-                            <img
-                                src="{{ asset('assets/images/pelatihan.jpg') }}"
-                                alt="Pelatihan Kewirausahaan"
-                                class="w-full sm:w-52 h-32 rounded-xl object-cover shadow-md"
-                            />
-                            <p
-                                class="absolute top-2 right-2 bg-[#F4C467] px-3 py-1 rounded-full text-[#252641] w-fit font-bold text-xs"
-                            >
-                                PERS RELEASE
-                            </p>
-                        </div>
-                        <div class="flex flex-col gap-2 sm:w-96">
-                            <p class="font-medium text-[#252641]">
-                                Pesantren Darun Najah Adakan Pelatihan Kewirausahaan untuk
-                                Santri
-                            </p>
-                            <p class="text-[#696984] text-sm">
-                                Untuk membekali santri dengan keterampilan hidup, MA Darun
-                                Najah mengadakan pelatihan kewirausahaan sederhana seperti
-                                tata boga.
-                            </p>
-                            <a href="#" class="text-[#696984] text-xs hover:text-[#25A244] transition-colors"><u>Baca Selengkapnya</u></a>
-                        </div>
-                    </div>
-                </div>
+
+
+
+@php
+    $utama = $berita->first();
+    $lainnya = $berita->skip(1);
+@endphp
+
+<section id="berita" class="bg-[#32E25D1F] w-full h-fit pb-10 mt-14">
+    <div class="flex flex-col gap-2 items-center justify-center pt-10 container mx-auto px-10">
+        <h2 class="text-[#2F327D] text-2xl font-bold">
+            Berita Terbaru Pesantren
+        </h2>
+        <p class="text-[#696984] text-center mb-8">
+            Temukan informasi terbaru seputar kegiatan, prestasi, dan aktivitas di
+            MA Darun Najah.
+        </p>
+    </div>
+
+    <div class="mt-10 container mx-auto px-10">
+        <div class="grid md:grid-cols-2 gap-10">
+
+            <!-- BERITA UTAMA -->
+            @if($utama)
+            <div class="flex flex-col gap-4">
+                <img
+                    src="{{ asset('storage/' . $utama->image) }}"
+                    class="w-full h-full object-cover object-top rounded-xl shadow-lg"
+                    alt="{{ $utama->title }}"
+                />
+
+                <p class="bg-[#F4C467] px-4 py-2 rounded-full text-[#252641] w-fit font-bold text-xs">
+                    {{ strtoupper($utama->category ?? 'NEWS') }}
+                </p>
+
+                <h3 class="text-2xl text-[#252641] font-semibold">
+                    {{ $utama->title }}
+                </h3>
+
+                <p class="text-[#696984]">
+                    {{ Str::limit(strip_tags($utama->content), 120) }}
+                </p>
+
+                <a href="{{ route('detail-berita', ['id' => $utama->id_news]) }}"
+                   class="text-[#696984] hover:text-[#25A244] transition-colors">
+                    <u>Baca Selengkapnya</u>
+                </a>
             </div>
+            @endif
+
+            <!-- BERITA LAINNYA -->
+            <div class="flex flex-col justify-between gap-8">
+                @foreach($lainnya as $item)
+                <div class="flex flex-col sm:flex-row gap-4 border-b pb-4">
+                    <div class="relative flex-shrink-0">
+                        <img
+                            src="{{ asset('storage/' . $item->image) }}"
+                            alt="{{ $item->title }}"
+                            class="w-full sm:w-52 h-32 rounded-xl object-cover shadow-md"
+                        />
+                        <p
+                            class="absolute top-2 right-2 bg-[#F4C467] px-3 py-1 rounded-full
+                                   text-[#252641] w-fit font-bold text-xs"
+                        >
+                            {{ strtoupper($item->category ?? 'NEWS') }}
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-2 sm:w-96">
+                        <p class="font-medium text-[#252641]">
+                            {{ $item->title }}
+                        </p>
+
+                        <p class="text-[#696984] text-sm">
+                            {{ Str::limit(strip_tags($item->content), 80) }}
+                        </p>
+
+                        <a href="{{ route('detail-berita', ['id' => $item->id_news]) }}"
+                           class="text-[#696984] text-xs hover:text-[#25A244] transition-colors">
+                            <u>Baca Selengkapnya</u>
+                        </a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
         </div>
-    </section>
-    
+    </div>
+</section>
+
+{{-- EKSTRAKULIKULER --}}
+<section class="py-20 bg-[#F8FFF8]">
+    <div class="max-w-7xl mx-auto px-10">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-[#2F327D] mb-2">Ekstrakurikuler</h2>
+            <p class="text-[#696984]">Kegiatan pengembangan minat dan bakat santri</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ($ekstrakulikuler as $ekskul)
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+                    
+                    {{-- Gambar --}}
+                    <div class="h-56 overflow-hidden relative">
+                        <img 
+                            src="{{ $ekskul->gambar ? asset('storage/' . $ekskul->gambar) : asset('images/default.jpg') }}" 
+                            alt="{{ $ekskul->nama_ekskul }}"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+
+                    {{-- Konten --}}
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#252641] mb-3">
+                            {{ $ekskul->nama_ekskul }}
+                        </h3>
+                        <p class="text-[#696984] text-sm leading-relaxed line-clamp-3">
+                            {{ $ekskul->deskripsi ?? 'Deskripsi belum tersedia.' }}
+                        </p>
+                    </div>
+
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+
+{{-- UNIT USAHA --}}
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-10">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-[#2F327D] mb-2">Unit Usaha</h2>
+            <p class="text-[#696984]">Unit usaha sebagai sarana kewirausahaan santri</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ($unitusaha as $unit)
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group border border-green-100">
+                    
+                    {{-- Gambar --}}
+                    <div class="h-56 overflow-hidden relative">
+                        <img 
+                            src="{{ $unit->gambar ? asset('storage/' . $unit->gambar) : asset('images/default.jpg') }}" 
+                            alt="{{ $unit->nama_unit }}"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        >
+                     
+                    </div>
+
+                    {{-- Konten --}}
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-[#252641] mb-3">
+                            {{ $unit->nama_unit }}
+                        </h3>
+                        <p class="text-[#696984] text-sm leading-relaxed line-clamp-3">
+                            {{ $unit->deskripsi ?? 'Deskripsi belum tersedia.' }}
+                        </p>
+                    </div>
+
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+
     <section id="pendidikan" class="mt-20 container mx-auto px-10">
         <div
             class="grid grid-cols-1 gap-10 md:gap-20 md:grid-cols-2 justify-between items-center"
@@ -362,6 +434,6 @@
     </section>
     
 @endsection
-
 @section('scripts')
-    @endsection
+
+@endsection

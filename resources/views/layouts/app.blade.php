@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="{{ asset('logo.png') }}" type="image/x-icon">
     <title>{{ config('app.name', 'Pondok Darun Najah') }} - @yield('title')</title>
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet" /> 
+    {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet" />  --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+  
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,25 +131,32 @@
       });
       
 
-      // Script untuk Swiper (Dewan Pengasuh)
-      var swiper = new Swiper(".mySwiper", {
-        slidesPerView: 1,
+ 
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    grabCursor: true,          // cursor tangan (UX bagus)
+    mousewheel: {
+      forceToAxis: true,      // scroll horizontal saja
+      sensitivity: 1,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+      },
+      1024: {
+        slidesPerView: 4,
         spaceBetween: 30,
-        pagination: {
-          el: ".swiper-pagination",
-          clickable: true,
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1024: {
-            slidesPerView: 4,
-            spaceBetween: 30,
-          },
-        },
-      });
+      },
+    },
+  });
+
+
     </script>
     @yield('scripts')
 

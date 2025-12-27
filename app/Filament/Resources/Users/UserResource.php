@@ -36,6 +36,19 @@ class UserResource extends Resource
             //
         ];
     }
+ // Hide dari menu
+public static function shouldRegisterNavigation(): bool
+{
+    return false;
+}
+
+// Proteksi akses URL
+public static function canViewAny(): bool
+{
+    return false;
+}
+
+
 
     public static function getPages(): array
     {

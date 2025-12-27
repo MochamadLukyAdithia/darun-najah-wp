@@ -20,6 +20,8 @@ class PengasuhForm
                     ->disk('public')
                     ->directory('pengasuhs')
                     ->required()
+                    ->visibility('public')
+                    ->maxSize(10000)
                     ->columnSpanFull(),
                 TextInput::make('jabatan')
                     ->required(),

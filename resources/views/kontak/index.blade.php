@@ -3,6 +3,7 @@
 @section('title', 'Kontak Kami')
 
 @section('content')
+{{-- @dd($sosmed) --}}
 <!-- Hubungi Kami Section -->
 <section class="py-16 px-4 bg-white pt-72">
     <div class="max-w-6xl mx-auto">
@@ -19,8 +20,8 @@
                     </svg>
                 </div>
                 <h3 class="text-xl font-bold text-gray-800 mb-3">Email Resmi</h3>
-                <a href="mailto:ppdanal01@gmail.com" class="text-green-600 font-semibold hover:text-green-700 block mb-2">
-                    ppdanal01@gmail.com
+                <a href='mailto:{{ $sosmed->email }}' class="text-green-600 font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->email }}
                 </a>
                 <p class="text-sm text-gray-600">Untuk kerja sama dan informasi resmi</p>
             </div>
@@ -33,8 +34,8 @@
                     </svg>
                 </div>
                 <h3 class="text-xl font-bold text-gray-800 mb-3">WhatsApp</h3>
-                <a href="https://wa.me/6289624314435" target="_blank" class="text-green-600 font-semibold hover:text-green-700 block mb-2">
-                    +62 89624314435
+                <a href="https://wa.me/{{ $sosmed->whatsapp }}" target="_blank" class="text-green-600 font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->whatsapp }}
                 </a>
                 <p class="text-sm text-gray-600">Untuk konsultasi dan informasi cepat</p>
             </div>
@@ -81,8 +82,8 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Instagram</h3>
-                <a href="https://instagram.com/darunnajah_alirfany" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
-                    id instagram
+                <a href="https://instagram.com/{{ $sosmed->instagram }}" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->instagram }}
                 </a>
                 <p class="text-xs text-gray-600">Kegiatan dan update pondok</p>
             </div>
@@ -95,8 +96,8 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Facebook</h3>
-                <a href="https://facebook.com/darunnajah.alirfany" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
-                    id facebook
+                <a href="https://facebook.com/{{ $sosmed->facebook }}" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->facebook }}
                 </a>
                 <p class="text-xs text-gray-600">Seputar informasi pondok</p>
             </div>
@@ -109,8 +110,8 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Youtube</h3>
-                <a href="https://youtube.com/@darunnajah_alirfany" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
-                    nama channel
+                <a href="https://youtube.com/@{{ $sosmed->youtube }}" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->youtube }}
                 </a>
                 <p class="text-xs text-gray-600">Video profil dan kegiatan pondok</p>
             </div>
@@ -123,8 +124,8 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Tiktok</h3>
-                <a href="https://tiktok.com/@darunnajah_alirfany" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
-                    nama channel
+                <a href="https://tiktok.com/@{{ $sosmed->tiktok }}" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->tiktok }}
                 </a>
                 <p class="text-xs text-gray-600">Dokumentasi kegiatan pondok</p>
             </div>
@@ -137,8 +138,8 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Shopee</h3>
-                <a href="https://shopee.co.id/darunnajah_alirfany" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
-                    nama toko shopee
+                <a href="https://shopee.co.id/{{ $sosmed->shopee }}" target="_blank" class="text-green-600 text-sm font-semibold hover:text-green-700 block mb-2">
+                    {{ $sosmed->shopee }}
                 </a>
                 <p class="text-xs text-gray-600">Produk dan hasil karya santri</p>
             </div>

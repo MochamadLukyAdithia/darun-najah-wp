@@ -3,7 +3,7 @@
     $ext = pathinfo($record->file_path, PATHINFO_EXTENSION);
 @endphp
 
-@if(strtolower($ext) === 'pdf')
+@if(strtolower($ext) == 'pdf')
     <div class="w-full h-[500px] flex items-center justify-center">
         <iframe src="{{ $url }}" class="w-full h-full border rounded"></iframe>
     </div>
@@ -12,3 +12,4 @@
         Download File
     </a>
 @endif
+    

@@ -19,7 +19,7 @@ class PrestasiResource extends Resource
 {
     protected static ?string $model = Prestasi::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Trophy;
 
     protected static ?string $recordTitleAttribute = 'Prestasi';
 

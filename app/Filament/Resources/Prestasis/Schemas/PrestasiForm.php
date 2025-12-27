@@ -57,6 +57,7 @@ class PrestasiForm
                 ->directory('prestasi')
                 ->visibility('public')
                 ->required()
+                ->imageEditor()
                     ->columnSpanFull()
                     ->panelLayout('compact'),
                 Textarea::make('deskripsi')
