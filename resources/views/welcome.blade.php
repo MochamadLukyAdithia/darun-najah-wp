@@ -29,7 +29,7 @@
                         depan
                     </p>
                     <a
-                        href="#"
+                        href="{{ route('profil-pesantren') }}"
                         class="bg-[#08CB00] text-white px-14 rounded-2xl py-4 w-fit hover:bg-green-700 transition-colors"
                         >Baca Profil Pesantren</a
                     >
@@ -235,7 +235,6 @@
 </section>
 
 
-
 @php
     $utama = $berita->first();
     $lainnya = $berita->skip(1);
@@ -258,11 +257,13 @@
             <!-- BERITA UTAMA -->
             @if($utama)
             <div class="flex flex-col gap-4">
-                <img
-                    src="{{ asset('storage/' . $utama->image) }}"
-                    class="w-full h-full object-cover object-top rounded-xl shadow-lg"
-                    alt="{{ $utama->title }}"
-                />
+                <div class="w-full aspect-[16/9] rounded-xl overflow-hidden shadow-lg">
+                    <img
+                        src="{{ asset('storage/' . $utama->image) }}"
+                        alt="{{ $utama->title }}"
+                        class="w-full h-full object-cover object-top"
+                    />
+                </div>
 
                 <p class="bg-[#F4C467] px-4 py-2 rounded-full text-[#252641] w-fit font-bold text-xs">
                     {{ strtoupper($utama->category ?? 'NEWS') }}
@@ -287,11 +288,11 @@
             <div class="flex flex-col justify-between gap-8">
                 @foreach($lainnya as $item)
                 <div class="flex flex-col sm:flex-row gap-4 border-b pb-4">
-                    <div class="relative flex-shrink-0">
+                    <div class="relative flex-shrink-0 w-full sm:w-52 aspect-[16/9] rounded-xl overflow-hidden shadow-md bg-gray-200">
                         <img
                             src="{{ asset('storage/' . $item->image) }}"
                             alt="{{ $item->title }}"
-                            class="w-full sm:w-52 h-32 rounded-xl object-cover shadow-md"
+                            class="w-full h-full object-cover object-center"
                         />
                         <p
                             class="absolute top-2 right-2 bg-[#F4C467] px-3 py-1 rounded-full

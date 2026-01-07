@@ -14,7 +14,7 @@
 
             <div class="flex justify-center gap-4 flex-wrap">
                 <!-- Email -->
-                <a href="mailto:{{ config('app.email') }}"
+                <a href="mailto:{{ $socials->email }}"
                    class="inline-flex items-center gap-2 px-6 py-3 bg-white
                           text-gray-700 rounded-full border
                           hover:bg-gray-50 transition font-medium">
@@ -26,7 +26,7 @@
                 </a>
 
                 <!-- WhatsApp -->
-                <a href="https://wa.me/{{ config('app.whatsapp') }}"
+                <a href="https://wa.me/{{ $socials->whatsapp }}" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-6 py-3
                           bg-green-500 text-white rounded-full
                           hover:bg-green-600 transition font-medium">

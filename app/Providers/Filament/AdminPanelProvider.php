@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path('adminppdarunnajahalirfany')
             ->login()
             ->favicon(asset('logo.png'))
             ->colors([

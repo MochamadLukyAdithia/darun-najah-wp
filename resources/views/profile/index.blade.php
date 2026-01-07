@@ -14,7 +14,7 @@
     </div>
 </section> --}}
 <x-hero>
-    Profil MA Darun Najah
+    Profil Darun Najah Al-'Irfany
 </x-hero>
 
 

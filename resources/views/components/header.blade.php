@@ -14,7 +14,7 @@
           class="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16  md:w-20 md:h-20"
         />
         <div class="flex flex-col min-w-0 flex-1">
-          <p class="font-island text-xs sm:text-sm truncate">Pondok Pesantren</p>
+          <p class="font-island text-xs Fsm:text-sm truncate">Pondok Pesantren</p>
           <h1 class="font-black text-xs sm:text-sm md:text-base lg:text-xl text-[#1FE926] leading-tight">
             DARUN NAJAH AL-'IRFANY
           </h1>
