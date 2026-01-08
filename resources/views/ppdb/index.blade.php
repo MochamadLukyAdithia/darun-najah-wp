@@ -113,7 +113,7 @@
     </div>
 </section>
 
-{{-- <x-cta /> --}}
+<x-cta />
 <!-- CTA Section -->
 {{-- <section class="py-16 px-4 bg-green-100">
     <div class="max-w-4xl mx-auto text-center">
