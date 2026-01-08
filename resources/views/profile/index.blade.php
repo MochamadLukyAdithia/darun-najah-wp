@@ -25,11 +25,11 @@
             <div>
                 <h2 class="text-3xl font-bold text-gray-800 mb-6">Sejarah Singkat</h2>
                 <p class="text-gray-600 leading-relaxed">
-                    {!! $sejarah->deskripsi !!}
+                    {!! $sejarah?->deskripsi !!}
                 </p>
             </div>
             <div>
-                <img src="{{ $sejarah->gambar ? asset('storage/' . $sejarah->gambar) : null }}" alt="MA Darun Najah" 
+                <img src="{{ $sejarah?->gambar ? asset('storage/' . $sejarah->gambar) : null }}" alt="MA Darun Najah" 
                      class="w-full h-96 object-cover rounded-lg shadow-lg">
             </div>
         </div>
@@ -109,17 +109,17 @@
                             <!-- Image -->
                             <div class="w-full aspect-[3/4] overflow-hidden rounded-lg mb-4">
                                 <img 
-                                    src="{{ asset('storage/' . $p->gambar) }}" 
-                                    alt="{{ $p->nama_lengkap }}"
+                                    src="{{ asset('storage/' . $p?->gambar) }}" 
+                                    alt="{{ $p?->nama_lengkap }}"
                                     class="w-full h-full object-cover"
                                 >
                             </div>
 
                             <h3 class="font-semibold text-gray-800 text-sm md:text-base">
-                                {{ $p->nama_lengkap }}
+                                {{ $p?->nama_lengkap }}
                             </h3>
                             <p class="text-xs md:text-sm text-gray-500 mt-1">
-                                {{ $p->jabatan }}
+                                {{ $p?->jabatan }}
                             </p>
                         </div>
                     </div>

@@ -57,7 +57,7 @@
 
         <!-- IMAGE -->
         <img
-            src="{{ asset('storage/' . $banner->first()->gambar) }}"
+            src="{{ asset('storage/' . $banner?->first()?->gambar) }}"
             alt="Poster PSB"
             class="w-full rounded-xl shadow-2xl"
         >
@@ -69,7 +69,7 @@
 <section class="py-16 px-4 bg-green-50">
     <div class="max-w-5xl mx-auto">
         <div class="flex justify-center">
-            <img src="{{ 'storage/' . $banner->first()->gambar ? asset('storage/' . $banner->first()->gambar) : null }}" 
+            <img src="{{ 'storage/' . $banner?->first()?->gambar ? asset('storage/' . $banner?->first()?->gambar) : null }}" 
                  alt="PSB Penerimaan Santri Baru" 
                  class="w-full rounded-2xl shadow-2xl hover:shadow-3xl transition">
         </div>
@@ -87,7 +87,7 @@
                     <h2 class="text-3xl font-bold text-gray-800 mb-4">Formulir Pendaftaran</h2>
                     <h3 class="text-2xl font-bold text-gray-800 mb-8">Penerimaan Santri Baru</h3>
                     
-                    <a href="{{ asset('storage/' . $dokumen->file_path) }}" 
+                    <a href="{{ asset('storage/' . $dokumen?->file_path) }}" 
                        download
                        class="inline-block px-8 py-4 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition shadow-lg">
                         Download File Formulir
@@ -100,7 +100,7 @@
                 <div class="bg-gradient-to-br from-green-50 to-white p-6 rounded-2xl shadow-xl">
                   <div class="w-full h-[500px] flex items-center justify-center">
     <iframe 
-        src="{{ asset('storage/' . $dokumen->file_path) }}#toolbar=0" 
+        src="{{ asset('storage/' . $dokumen?->file_path) }}#toolbar=0" 
         class="w-full h-full border rounded"
         
         style="overflow:auto;">
@@ -113,8 +113,9 @@
     </div>
 </section>
 
+{{-- <x-cta /> --}}
 <!-- CTA Section -->
-<section class="py-16 px-4 bg-green-100">
+{{-- <section class="py-16 px-4 bg-green-100">
     <div class="max-w-4xl mx-auto text-center">
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Mari Bergabung Bersama Kami</h2>
         <p class="text-gray-700 mb-8">
@@ -140,7 +141,7 @@
             </a>
         </div>
     </div>
-</section>
+</section> --}}
 
 <!-- Info Tambahan Section (Optional) -->
 <section class="py-16 px-4 bg-white">
